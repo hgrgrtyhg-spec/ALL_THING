@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Professional Login Page</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        background: linear-gradient(135deg, #1e1e2f, #3a3a5a);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .login-container {
+        background: #ffffff10;
+        backdrop-filter: blur(12px);
+        width: 380px;
+        padding: 40px 30px;
+        border-radius: 18px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .login-container h2 {
+        text-align: center;
+        color: #fff;
+        margin-bottom: 25px;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    .input-group {
+        margin-bottom: 18px;
+    }
+
+    .input-group label {
+        color: #fff;
+        font-size: 14px;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    .input-group input {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        outline: none;
+        border-radius: 10px;
+        background: #ffffff20;
+        color: #fff;
+        font-size: 15px;
+        transition: 0.3s;
+    }
+
+    .input-group input:focus {
+        background: #ffffff35;
+    }
+
+    .login-btn {
+        width: 100%;
+        padding: 12px;
+        margin-top: 10px;
+        background: #4e5bff;
+        border: none;
+        border-radius: 10px;
+        color: #fff;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .login-btn:hover {
+        background: #6b76ff;
+    }
+
+    .extra-links {
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    .extra-links a {
+        color: #c6c6ff;
+        text-decoration: none;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .extra-links a:hover {
+        color: #ffffff;
+    }
+</style>
+</head>
+<body>
+<form action="index.html">
+    <div class="login-container">
+        <h2>Login</h2>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input required type="email" placeholder="Enter your email" />
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input required type="password" placeholder="Enter your password" />
+        </div>
+
+        <button  class="login-btn">Login</button>
+
+        <div class="extra-links">
+            <a href="#">Forgot Password?</a><br>
+            <a href="#">Create an Account</a>
+        </div>
+    </div>
+</form>
+
+</body>
+</html>

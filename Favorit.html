@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Favorite Items</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+    }
+
+    body {
+        background: #f2f4f7;
+        padding: 30px;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: auto;
+        background: #fff;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+        text-align: center;
+        color: #222;
+        margin-bottom: 25px;
+    }
+
+    .favorites-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+    }
+
+    .fav-card {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 15px;
+        border: 1px solid #ddd;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: 0.3s;
+    }
+
+    .fav-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .fav-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    .fav-card h3 {
+        font-size: 18px;
+        margin-top: 12px;
+        color: #333;
+    }
+
+    .price {
+        color: #111;
+        font-weight: 600;
+        margin: 8px 0;
+    }
+
+    .btns {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .btn {
+        flex: 1;
+        padding: 10px 12px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .remove {
+        background: #ff4b4b;
+        color: #fff;
+    }
+
+    .remove:hover {
+        background: #d63c3c;
+    }
+
+    .cart {
+        background: #3b5bff;
+        color: #fff;
+    }
+
+    .cart:hover {
+        background: #334cea;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Your Favorite Items</h1>
+
+    <div class="favorites-grid">
+
+        <div class="fav-card">
+            <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796" />
+            <h3>Sports Shoes</h3>
+            <div class="price">$89</div>
+            <div class="btns">
+                <button class="btn cart">Add to Cart</button>
+                <button class="btn remove">Remove</button>
+            </div>
+        </div>
+
+        <div class="fav-card">
+            <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f" />
+            <h3>Smart Headphones</h3>
+            <div class="price">$120</div>
+            <div class="btns">
+                <button class="btn cart">Add to Cart</button>
+                <button class="btn remove">Remove</button>
+            </div>
+        </div>
+
+        <div class="fav-card">
+            <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659" />
+            <h3>Classic Watch</h3>
+            <div class="price">$150</div>
+            <div class="btns">
+                <button class="btn cart">Add to Cart</button>
+                <button class="btn remove">Remove</button>
+            </div>
+        </div>
+
+        <div class="fav-card">
+            <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad" />
+            <h3>Backpack</h3>
+            <div class="price">$60</div>
+            <div class="btns">
+                <button class="btn cart">Add to Cart</button>
+                <button class="btn remove">Remove</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

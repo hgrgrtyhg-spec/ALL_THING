@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Settings — صفحة الإعدادات</title>
+  <style>
+    :root{
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#3b82f6;
+      --danger:#ef4444;
+      --glass: rgba(255,255,255,0.6);
+      --radius:12px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#eef2f7);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      min-height:100vh;
+      padding:28px;
+    }
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:280px 1fr;
+      gap:24px;
+    }
+    /* sidebar */
+    .sidebar{
+      background:var(--card);
+      padding:20px;
+      border-radius:var(--radius);
+      box-shadow:0 6px 18px rgba(15,23,42,0.06);
+      height:fit-content;
+      position:sticky;
+      top:28px;
+    }
+    .brand{font-weight:700;display:flex;gap:10px;align-items:center}
+    .brand .logo{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:inline-block}
+    .nav{margin-top:18px;display:flex;flex-direction:column;gap:6px}
+    .nav a{
+      padding:10px 12px;border-radius:10px;color:var(--muted);text-decoration:none;display:flex;justify-content:space-between;align-items:center;font-size:14px
+    }
+    .nav a.active{background:linear-gradient(90deg, rgba(59,130,246,0.12), rgba(124,58,237,0.06));color:var(--accent);font-weight:600}
+
+    /* main */
+    .main{
+      background:transparent;
+    }
+    .card{
+      background:var(--card);
+      padding:20px;border-radius:var(--radius);
+      box-shadow:0 6px 18px rgba(15,23,42,0.06);
+      margin-bottom:16px;
+    }
+    h1{margin:0 0 8px 0;font-size:20px}
+    p.lead{margin:0;color:var(--muted);font-size:14px}
+
+    /* form styles */
+    form{display:grid;gap:14px;margin-top:12px}
+    .row{display:flex;gap:12px;align-items:center}
+    .col{flex:1}
+    label{display:block;font-size:13px;margin-bottom:6px;color:#111827}
+    input[type="text"],input[type="email"],select{
+      width:100%;padding:10px 12px;border-radius:10px;border:1px solid #e6eef6;background:transparent;font-size:14px
+    }
+    .small{font-size:13px;color:var(--muted)}
+    /* switch */
+    .switch{position:relative;width:48px;height:28px;background:#e6eef6;border-radius:999px;padding:4px;cursor:pointer}
+    .switch .knob{width:20px;height:20px;border-radius:50%;background:white;box-shadow:0 2px 6px rgba(2,6,23,0.12);transform:translateX(0);transition:transform .18s}
+    .switch.on{background:linear-gradient(90deg,var(--accent),#7c3aed)}
+    .switch.on .knob{transform:translateX(20px)}
+
+    .actions{display:flex;gap:10px;align-items:center}
+    .btn{padding:10px 14px;border-radius:10px;border:0;background:var(--accent);color:white;font-weight:600;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid #e6eef6;color:var(--muted);font-weight:600}
+
+    /* danger */
+    .danger{border-left:4px solid var(--danger);padding-left:12px}
+
+    /* responsive */
+    @media (max-width:880px){
+      .container{grid-template-columns:1fr;}
+      .sidebar{position:relative;top:auto}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar" aria-label="قائمة الإعدادات">
+      <div class="brand"><span class="logo" aria-hidden></span><div>
+        <div>إعدادات المشروع</div>
+        <div style="font-size:12px;color:var(--muted)">تحكم في تفضيلات المستخدم</div>
+      </div></div>
+
+      <nav class="nav" role="navigation">
+        <a href="#account" class="active">الحساب</a>
+        <a href="#preferences">التفضيلات</a>
+        <a href="#notifications">الإشعارات</a>
+        <a href="#security">الأمان</a>
+        <a href="#danger">خطر</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <section id="account" class="card" aria-labelledby="accountTitle">
+        <h1 id="accountTitle">الحساب</h1>
+        <p class="lead">معلومات الحساب الأساسية والبروفايل.</p>
+
+        <form onsubmit="event.preventDefault();saveSettings()">
+          <div class="row">
+            <div class="col">
+              <label for="displayName">اسم العرض</label>
+              <input id="displayName" type="text" value="أسامة عبد القادر">
+            </div>
+            <div style="width:140px">
+              <label for="lang">اللغة</label>
+              <select id="lang">
+                <option>العربية</option>
+                <option>English</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="email">البريد الإلكتروني</label>
+            <input id="email" type="email" value="osama@example.com">
+            <div class="small">يمكنك تغيير البريد لكن سيطلب التحقق.</div>
+          </div>
+
+          <div class="actions">
+            <button class="btn" type="submit">حفظ التغييرات</button>
+            <button class="btn ghost" type="button" onclick="resetForm()">إلغاء</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="preferences" class="card" aria-labelledby="prefTitle">
+        <h1 id="prefTitle">التفضيلات</h1>
+        <p class="lead">اضبط مظهر و سلوك التطبيق.</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+          <div class="card" style="margin:0;">
+            <label>الوضع الداكن</label>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+              <div class="small">تفعيل الوضع الداكن للواجهة</div>
+              <div id="darkSwitch" class="switch" role="switch" aria-checked="false" tabindex="0" onclick="toggleDark()">
+                <div class="knob"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin:0;">
+            <label>حفظ تلقائي</label>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+              <div class="small">حفظ التغييرات تلقائياً عند التعديل</div>
+              <div id="autoSave" class="switch on" role="switch" aria-checked="true" tabindex="0" onclick="toggleEl('autoSave')">
+                <div class="knob"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="notifications" class="card" aria-labelledby="notTitle">
+        <h1 id="notTitle">الإشعارات</h1>
+        <p class="lead">تحكم في أنواع الإشعارات التي تستقبلها.</p>
+
+        <form onsubmit="event.preventDefault();saveNotifications()">
+          <div style="display:grid;gap:10px;margin-top:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <label>إشعارات البريد الإلكتروني</label>
+                <div class="small">تلقي تنبيهات مهمة عبر البريد</div>
+              </div>
+              <div id="mailNotif" class="switch on" role="switch" aria-checked="true" tabindex="0" onclick="toggleEl('mailNotif')"><div class="knob"></div></div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <label>إشعارات الهاتف</label>
+                <div class="small">تنبيهات فورية على جهازك المحمول</div>
+              </div>
+              <div id="pushNotif" class="switch" role="switch" aria-checked="false" tabindex="0" onclick="toggleEl('pushNotif')"><div class="knob"></div></div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <label>نشرة إخبارية</label>
+                <div class="small">استلام النشرة الأسبوعية</div>
+              </div>
+              <div id="newsletter" class="switch on" role="switch" aria-checked="true" tabindex="0" onclick="toggleEl('newsletter')"><div class="knob"></div></div>
+            </div>
+
+            <div class="actions" style="margin-top:6px">
+              <button class="btn" type="button" onclick="saveNotifications()">حفظ</button>
+              <button class="btn ghost" type="button" onclick="resetNotifications()">إلغاء</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section id="security" class="card" aria-labelledby="secTitle">
+        <h1 id="secTitle">الأمان</h1>
+        <p class="lead">إدارة كلمة المرور وطرق التحقق.</p>
+
+        <form onsubmit="event.preventDefault();changePassword()">
+          <div>
+            <label>تغيير كلمة المرور</label>
+            <div class="row">
+              <input class="col" id="pwd" type="password" placeholder="كلمة المرور الحالية">
+            </div>
+            <div class="row">
+              <input class="col" id="pwdNew" type="password" placeholder="كلمة المرور الجديدة">
+              <input style="width:180px" id="pwdConfirm" type="password" placeholder="تأكيد">
+            </div>
+          </div>
+
+          <div style="margin-top:8px">
+            <label>التحقق بخطوتين</label>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+              <div class="small">استخدم رمزاً مؤقتاً عند تسجيل الدخول من جهاز جديد</div>
+              <div id="twofa" class="switch" role="switch" aria-checked="false" tabindex="0" onclick="toggleEl('twofa')"><div class="knob"></div></div>
+            </div>
+          </div>
+
+          <div class="actions" style="margin-top:12px">
+            <button class="btn" type="submit">تطبيق</button>
+            <button class="btn ghost" type="button" onclick="resetSecurity()">إلغاء</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="danger" class="card danger" aria-labelledby="dangerTitle">
+        <h1 id="dangerTitle">خطر</h1>
+        <p class="lead">عمليات متقدمة قد تسبب فقدان بيانات.</p>
+
+        <div style="margin-top:10px">
+          <p class="small">احذر: حذف الحساب أو إعادة التعيين لا يمكن التراجع عنه.</p>
+          <div class="actions" style="margin-top:12px">
+            <button class="btn ghost" onclick="archiveAccount()">أرشفة الحساب</button>
+            <button class="btn" style="background:var(--danger);" onclick="deleteAccount()">حذف الحساب</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // Helper functions for small UI behaviour
+    function toggleEl(id){
+      const el = document.getElementById(id);
+      el.classList.toggle('on');
+      const checked = el.classList.contains('on');
+      el.setAttribute('aria-checked', checked);
+    }
+    function toggleDark(){
+      const el=document.getElementById('darkSwitch');
+      toggleEl('darkSwitch');
+      const isDark = el.classList.contains('on');
+      if(isDark){
+        document.documentElement.style.background = '#0f172a';
+        document.body.style.color = '#e6eef6';
+      } else {
+        document.documentElement.style.background = '';
+        document.body.style.color = '';
+      }
+    }
+    function saveSettings(){
+      alert('تم حفظ إعدادات الحساب (محلياً، فقط واجهة تعليمية).');
+    }
+    function resetForm(){
+      document.getElementById('displayName').value='';
+      document.getElementById('email').value='';
+    }
+    function saveNotifications(){
+      alert('تم حفظ إعدادات الإشعارات.');
+    }
+    function resetNotifications(){
+      // reset sample switches to default
+      ['mailNotif','pushNotif','newsletter'].forEach(id=>{
+        const el=document.getElementById(id);
+        el.classList.remove('on');el.setAttribute('aria-checked','false');
+      });
+      document.getElementById('mailNotif').classList.add('on');
+    }
+    function changePassword(){
+      alert('تم تغيير كلمة المرور (محلياً في الواجهة النموذجية).');
+    }
+    function resetSecurity(){
+      document.getElementById('pwd').value='';document.getElementById('pwdNew').value='';document.getElementById('pwdConfirm').value='';
+    }
+    function archiveAccount(){
+      if(confirm('متأكد أنك تريد أرشفة الحساب؟')) alert('تمت أرشفة الحساب (محاكاة).');
+    }
+    function deleteAccount(){
+      if(confirm('تحذير: الحذف نهائي. هل تريد الاستمرار؟')) alert('تم حذف الحساب (محاكاة).');
+    }
+
+    // Small keyboard accessibility for switches
+    document.querySelectorAll('[role="switch"]').forEach(sw=>{
+      sw.addEventListener('keydown',e=>{ if(e.key==='Enter' || e.key===' ') { e.preventDefault(); sw.click(); } });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Charts — الاحتمال والسياسة</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <style>
+    :root{--bg:#f7fafc;--card:#fff;--muted:#6b7280;--accent:#0ea5e9;--radius:12px}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial; background:var(--bg); color:#0f172a;padding:20px}
+    .wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:18px}
+    header{display:flex;justify-content:space-between;align-items:center}
+    h1{margin:0;font-size:20px}
+    .sub{color:var(--muted);font-size:13px}
+    .card{background:var(--card);padding:16px;border-radius:var(--radius);box-shadow:0 8px 30px rgba(2,6,23,0.06)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    canvas{max-width:100%;height:300px}
+    .controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .btn{padding:8px 12px;border-radius:10px;border:0;background:var(--accent);color:white;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid #e6eef6;color:var(--muted)}
+    .legend-row{display:flex;gap:10px;align-items:center}
+    .note{font-size:13px;color:var(--muted);margin-top:8px}
+    @media(max-width:880px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>لوحة التشارتز — الاحتمال و السياسة</h1>
+        <div class="sub">رسوم تفاعلية جاهزة للاستخدام في مشروعك (Chart.js)</div>
+      </div>
+      <div class="controls">
+        <button class="btn" onclick="downloadPNG()">تحميل PNG</button>
+        <button class="btn ghost" onclick="randomizeAll()">توليد بيانات عشوائية</button>
+      </div>
+    </header>
+
+    <!-- Probability Section -->
+    <section class="card" aria-labelledby="probTitle">
+      <h2 id="probTitle">الاحتمال (Probability)</h2>
+      <p class="note">عرض توزيع نتائج رمي نرد، وتقدير توزيع طبيعي لتوضيح مفاهيم الاحتمال.</p>
+
+      <div class="grid" style="margin-top:12px">
+        <div class="card" style="margin:0">
+          <h3 style="margin-top:0">توزيع رمي نرد (Histogram)</h3>
+          <canvas id="diceHistogram"></canvas>
+          <div class="legend-row" style="margin-top:8px">
+            <button class="btn ghost" onclick="simulateDice(1000)">محاكاة 1000 رمية</button>
+            <button class="btn ghost" onclick="simulateDice(10000)">محاكاة 10000 رمية</button>
+            <button class="btn" onclick="resetDice()">إعادة ضبط</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin:0">
+          <h3 style="margin-top:0">توزيع طبيعي تقريبي (Normal PDF)</h3>
+          <canvas id="normalDist"></canvas>
+          <div class="note">استخدم المتوسط والانحراف المعياري لتغيير شكل المنحنى.</div>
+          <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
+            <label class="sub">μ</label>
+            <input id="mu" type="range" min="0" max="10" value="5" step="0.1" oninput="updateNormal()">
+            <label class="sub">σ</label>
+            <input id="sigma" type="range" min="0.1" max="5" value="1.2" step="0.1" oninput="updateNormal()">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Politics Section -->
+    <section class="card" aria-labelledby="polTitle">
+      <h2 id="polTitle">السياسة (Polling / Public Opinion)</h2>
+      <p class="note">مخططات تمثّل نتائج استطلاعات أصوات لأحزاب افتراضية عبر الزمن.</p>
+
+      <div class="grid" style="margin-top:12px">
+        <div class="card" style="margin:0">
+          <h3 style="margin-top:0">اتجاهات الدعم (خط)</h3>
+          <canvas id="pollTrend"></canvas>
+          <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
+            <button class="btn ghost" onclick="addMonth()">أضف شهر</button>
+            <button class="btn ghost" onclick="removeMonth()">احذف شهر</button>
+            <button class="btn" onclick="resetPolls()">إعادة ضبط</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin:0">
+          <h3 style="margin-top:0">توزيع الأصوات الآن (Stacked Bar)</h3>
+          <canvas id="pollStack"></canvas>
+          <div class="note">التلوين تمثيلي: الحزب أ، ب، ج.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // ---------- Probability: Dice Histogram ----------
+    const diceCtx = document.getElementById('diceHistogram').getContext('2d');
+    let diceCounts = [0,0,0,0,0,0];
+
+    const diceChart = new Chart(diceCtx, {
+      type: 'bar',
+      data: {
+        labels: ['1','2','3','4','5','6'],
+        datasets: [{label:'تكرار',data:diceCounts,backgroundColor: ['#60A5FA','#7C3AED','#34D399','#F59E0B','#F97316','#EF4444']}]
+      },
+      options: {
+        plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}
+      }
+    });
+
+    function simulateDice(n=1000){
+      for(let i=0;i<n;i++){ const r=Math.floor(Math.random()*6); diceCounts[r]++; }
+      diceChart.data.datasets[0].data = diceCounts; diceChart.update();
+    }
+    function resetDice(){ diceCounts=[0,0,0,0,0,0]; diceChart.data.datasets[0].data=diceCounts; diceChart.update(); }
+
+    // ---------- Probability: Normal Distribution ----------
+    const normCtx = document.getElementById('normalDist').getContext('2d');
+    function gaussian(x, mu, sigma){
+      return (1/(Math.sqrt(2*Math.PI)*sigma)) * Math.exp(-0.5*Math.pow((x-mu)/sigma,2));
+    }
+    function makeNormalData(mu,sigma){
+      const labels=[]; const data=[]; for(let x=0;x<=10;x+=0.1){ labels.push(x.toFixed(1)); data.push(gaussian(x,mu,sigma)); } return {labels,data};
+    }
+    const startNormal = makeNormalData(5,1.2);
+    const normalChart = new Chart(normCtx, {
+      type:'line', data:{labels:startNormal.labels, datasets:[{label:'كثافة الاحتمال', data:startNormal.data, fill:true, tension:0.3}]},
+      options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}
+    });
+    function updateNormal(){ const mu=parseFloat(document.getElementById('mu').value); const sigma=parseFloat(document.getElementById('sigma').value); const d=makeNormalData(mu,sigma); normalChart.data.labels=d.labels; normalChart.data.datasets[0].data=d.data; normalChart.update(); }
+
+    // ---------- Politics: Polling Trend ----------
+    const pollCtx = document.getElementById('pollTrend').getContext('2d');
+    let months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو'];
+    function randomSeries(len, base){ return Array.from({length:len}, ()=>Math.max(5, Math.round(base + (Math.random()-0.5)*10))); }
+    let partyA = randomSeries(months.length,40);
+    let partyB = randomSeries(months.length,30);
+    let partyC = randomSeries(months.length,20);
+
+    const pollChart = new Chart(pollCtx, {
+      type:'line', data:{labels:months, datasets:[{label:'الحزب أ',data:partyA, tension:0.3},{label:'الحزب ب',data:partyB, tension:0.3},{label:'الحزب ج',data:partyC, tension:0.3}]},
+      options:{interaction:{mode:'index',intersect:false}, stacked:false}
+    });
+
+    function addMonth(){ const next = 'شهر ' + (months.length+1); months.push(next); partyA.push(Math.max(1, partyA[partyA.length-1]+Math.round((Math.random()-0.5)*6))); partyB.push(Math.max(1, partyB[partyB.length-1]+Math.round((Math.random()-0.5)*6))); partyC.push(Math.max(1, partyC[partyC.length-1]+Math.round((Math.random()-0.5)*6))); pollChart.data.labels=months; pollChart.update(); updateStack(); }
+    function removeMonth(){ if(months.length>1){ months.pop(); partyA.pop(); partyB.pop(); partyC.pop(); pollChart.data.labels=months; pollChart.update(); updateStack(); } }
+    function resetPolls(){ months=['يناير','فبراير','مارس','أبريل','مايو','يونيو']; partyA=randomSeries(months.length,40); partyB=randomSeries(months.length,30); partyC=randomSeries(months.length,20); pollChart.data.labels=months; pollChart.data.datasets[0].data=partyA; pollChart.data.datasets[1].data=partyB; pollChart.data.datasets[2].data=partyC; pollChart.update(); updateStack(); }
+
+    // ---------- Politics: Stacked Bar ----------
+    const stackCtx = document.getElementById('pollStack').getContext('2d');
+    const stackChart = new Chart(stackCtx, {
+      type:'bar', data:{labels:months, datasets:[{label:'الحزب أ',data:partyA, stack:'stack1'},{label:'الحزب ب',data:partyB, stack:'stack1'},{label:'الحزب ج',data:partyC, stack:'stack1'}]},
+      options:{plugins:{legend:{position:'top'}},scales:{x:{stacked:true}, y:{stacked:true}}}
+    });
+    function updateStack(){ stackChart.data.labels=months; stackChart.data.datasets[0].data=partyA; stackChart.data.datasets[1].data=partyB; stackChart.data.datasets[2].data=partyC; stackChart.update(); }
+
+    // ---------- Utilities ----------
+    function randomizeAll(){ resetDice(); simulateDice(5000); updateNormal(); partyA=randomSeries(months.length,40); partyB=randomSeries(months.length,30); partyC=randomSeries(months.length,20); pollChart.data.datasets[0].data=partyA; pollChart.data.datasets[1].data=partyB; pollChart.data.datasets[2].data=partyC; pollChart.update(); updateStack(); }
+
+    function downloadPNG(){
+      // combine visible charts into single image: for simplicity download pollTrend only
+      const link=document.createElement('a'); link.href = document.getElementById('pollTrend').toDataURL('image/png'); link.download='poll-trend.png'; link.click();
+    }
+
+    // initial demo data
+    simulateDice(1000);
+    updateNormal();
+    updateStack();
+
+  </script>
+</body>
+</html>

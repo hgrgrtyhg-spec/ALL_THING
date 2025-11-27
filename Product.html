@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shopping Page</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+    }
+
+    body {
+        background: #f4f4f7;
+    }
+
+    /* Header */
+    header {
+        background: #222;
+        padding: 18px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: white;
+    }
+
+    header h1 {
+        font-size: 24px;
+        font-weight: 600;
+    }
+
+    nav a {
+        margin-left: 20px;
+        color: #ccc;
+        text-decoration: none;
+        font-size: 15px;
+        transition: 0.3s;
+    }
+
+    nav a:hover {
+        color: #fff;
+    }
+
+    /* Banner */
+    .banner {
+        height: 260px;
+        background: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff') center/cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-shadow: 1px 1px 10px #000;
+    }
+
+    .banner h2 {
+        font-size: 38px;
+        font-weight: 700;
+    }
+
+    /* Products */
+    .products {
+        padding: 40px 70px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 25px;
+    }
+
+    .product-card {
+        background: #fff;
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        transition: 0.3s ease;
+    }
+
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    }
+
+    .product-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    .product-card h3 {
+        margin-top: 12px;
+        font-size: 18px;
+        color: #222;
+    }
+
+    .product-card p {
+        font-size: 14px;
+        margin: 8px 0;
+        color: #555;
+    }
+
+    .price {
+        font-weight: 600;
+        color: #111;
+        margin-bottom: 10px;
+    }
+
+    .btn {
+        padding: 10px 12px;
+        width: 100%;
+        border: none;
+        border-radius: 10px;
+        background: #2a57ff;
+        color: white;
+        cursor: pointer;
+        font-size: 15px;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: #426aff;
+    }
+
+    /* Footer */
+    footer {
+        background: #222;
+        padding: 20px;
+        text-align: center;
+        color: #ccc;
+        font-size: 14px;
+        margin-top: 50px;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>ShopZone</h1>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Products</a>
+        <a href="#">Cart</a>
+        <a href="#">Contact</a>
+    </nav>
+</header>
+
+<div class="banner">
+    <h2>Welcome to Our Shopping Store</h2>
+</div>
+
+<section class="products">
+
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f" />
+        <h3>Smart Headphones</h3>
+        <p>High-quality sound and long battery life.</p>
+        <div class="price">$120</div>
+        <button class="btn">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796" />
+        <h3>Sports Shoes</h3>
+        <p>Comfortable and stylish for everyday use.</p>
+        <div class="price">$89</div>
+        <button class="btn">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659" />
+        <h3>Classic Watch</h3>
+        <p>Elegant design with premium materials.</p>
+        <div class="price">$150</div>
+        <button class="btn">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad" />
+        <h3>Backpack</h3>
+        <p>Durable and fits all your daily essentials.</p>
+        <div class="price">$60</div>
+        <button class="btn">Add to Cart</button>
+    </div>
+
+</section>
+
+<footer>
+    © 2025 ShopZone — All Rights Reserved
+</footer>
+
+</body>
+</html>

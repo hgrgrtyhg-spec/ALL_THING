@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Feedback Page</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+    }
+
+    body {
+        background: #eef1f6;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        padding: 20px;
+    }
+
+    .feedback-container {
+        width: 450px;
+        background: #fff;
+        padding: 35px;
+        border-radius: 18px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+        font-weight: 600;
+    }
+
+    .input-group {
+        margin-bottom: 18px;
+    }
+
+    label {
+        font-size: 15px;
+        color: #333;
+        margin-bottom: 6px;
+        display: block;
+    }
+
+    input,
+    textarea {
+        width: 100%;
+        padding: 12px;
+        font-size: 15px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    input:focus,
+    textarea:focus {
+        border-color: #4a63ff;
+        box-shadow: 0 0 5px rgba(74, 99, 255, 0.4);
+    }
+
+    textarea {
+        resize: none;
+        height: 120px;
+    }
+
+    .rating-box {
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .rating-box span {
+        font-size: 28px;
+        cursor: pointer;
+        color: #ccc;
+        transition: 0.3s;
+    }
+
+    .rating-box span:hover {
+        color: #ffb400;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 12px;
+        background: #4a63ff;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: #6277ff;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="feedback-container">
+    <h2>Send Your Feedback</h2>
+
+    <div class="input-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Enter your name" />
+    </div>
+
+    <div class="input-group">
+        <label>Your Email</label>
+        <input type="email" placeholder="Enter your email" />
+    </div>
+
+    <div class="input-group">
+        <label>Your Feedback</label>
+        <textarea placeholder="Write your feedback..."></textarea>
+    </div>
+
+    <div class="rating-box">
+        <label>Rate Us</label>
+        <div>
+            <span>★</span>
+            <span>★</span>
+            <span>★</span>
+            <span>★</span>
+            <span>★</span>
+        </div>
+    </div>
+
+    <button class="btn">Submit Feedback</button>
+</div>
+
+</body>
+</html>
